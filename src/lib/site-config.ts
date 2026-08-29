@@ -7,7 +7,7 @@ export const siteConfig = {
   },
   description:
     "Emergency HVAC repair, AC installation, furnace service, heat pumps and duct cleaning across New York City and the metro area. Licensed NYC heating and cooling technicians in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, Long Island and Westchester.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-domain.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nycprousa.com",
   phone: {
     display: "(800) 987-6543",
     tel: "+18009876543",
