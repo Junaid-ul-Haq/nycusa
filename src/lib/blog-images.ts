@@ -1,6 +1,6 @@
 export const blogImages: Record<string, string> = {
   "ac-not-cooling-nyc":
-    "https://images.unsplash.com/photo-1631545806606-099302870996?w=800&q=80",
+    "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&q=80",
   "emergency-hvac-cost-nyc":
     "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80",
   "furnace-not-heating-checklist":
@@ -32,7 +32,7 @@ export const blogImages: Record<string, string> = {
 };
 
 export const blogBanner =
-  "https://images.unsplash.com/photo-1631545806606-099302870996?w=1200&q=80";
+  "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200&q=80";
 
 export function getBlogImage(slug: string): string {
   return blogImages[slug] ?? blogImages.default;

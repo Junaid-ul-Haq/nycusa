@@ -1,5 +1,5 @@
 export const images = {
-  hero: "https://images.unsplash.com/photo-1631545806606-099302870996?w=1200&q=80",
+  hero: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200&q=80",
   heroCard:
     "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80",
   servicesBanner:
@@ -11,7 +11,7 @@ export const images = {
     "emergency-hvac":
       "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80",
     "ac-repair":
-      "https://images.unsplash.com/photo-1631545806606-099302870996?w=600&q=80",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=600&q=80",
     "furnace-repair":
       "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
     "heat-pump-services":
@@ -54,7 +54,7 @@ export const images = {
       subtitle: "Same-day cooling repairs",
       href: "/locations/manhattan",
       image:
-        "https://images.unsplash.com/photo-1631545806606-099302870996?w=800&q=80",
+        "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&q=80",
     },
     {
       title: "Furnace & Boiler Experts",

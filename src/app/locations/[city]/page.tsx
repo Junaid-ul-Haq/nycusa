@@ -4,7 +4,7 @@ import { CallButton } from "@/components/ui/CallButton";
 import { AnimateIn } from "@/components/ui/AnimateIn";
 import { PagePoster } from "@/components/sections/PagePoster";
 import { CTASection } from "@/components/sections/CTASection";
-import { BreadcrumbJsonLd, LocalBusinessJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, FaqJsonLd, LocalBusinessJsonLd } from "@/components/seo/JsonLd";
 import {
   getLocationBySlug,
   getAllLocationSlugs,
@@ -56,6 +56,7 @@ export default async function LocationPage({ params }: Props) {
           },
         ]}
       />
+      <FaqJsonLd faqs={location.faqs} />
 
       <PagePoster
         title={`HVAC in ${location.city}`}
@@ -97,12 +98,7 @@ export default async function LocationPage({ params }: Props) {
               <h2 className="text-2xl font-bold text-slate-900">
                 HVAC Services in {location.city}
               </h2>
-              <p className="mt-4 text-slate-600">
-                Our {location.city} team provides the full range of residential and
-                commercial heating and cooling services. Whether you need emergency
-                no-heat repair in winter or AC service during a heat wave, we have
-                local technicians ready to help.
-              </p>
+              <p className="mt-4 text-slate-600">{location.buildingContext}</p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {services.map((service) => (
                   <li key={service.slug}>
@@ -124,10 +120,7 @@ export default async function LocationPage({ params }: Props) {
               <ul className="mt-4 space-y-3">
                 {[
                   `${location.responseTime} average response in ${location.city}`,
-                  "Licensed and insured local HVAC technicians",
-                  "Transparent, affordable pricing",
-                  "Available 24/7 for emergencies",
-                  "1-year guarantee on all work",
+                  ...location.highlights,
                 ].map((item) => (
                   <li
                     key={item}
@@ -140,6 +133,27 @@ export default async function LocationPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section className="mt-10">
+              <h2 className="text-2xl font-bold text-slate-900">
+                {location.city} HVAC FAQs
+              </h2>
+              <div className="mt-6 space-y-4">
+                {location.faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="card-hover rounded-xl border border-slate-200 bg-white p-5"
+                  >
+                    <h3 className="font-semibold text-slate-900">
+                      {faq.question}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </section>
           </div>
 

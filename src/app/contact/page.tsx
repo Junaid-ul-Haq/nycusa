@@ -1,6 +1,6 @@
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CallButton } from "@/components/ui/CallButton";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -11,6 +11,29 @@ export const metadata = buildMetadata({
   keywords: ["contact HVAC NYC", "HVAC phone number New York", "emergency HVAC contact NYC"],
 });
 
+const contactFaqs = [
+  {
+    question: "What's the fastest way to reach you for an HVAC emergency?",
+    answer:
+      "Call us directly rather than using the callback form — phone calls are routed straight to an on-call technician, while the form is checked during business hours and isn't meant for urgent no-heat or no-AC situations.",
+  },
+  {
+    question: "Do you charge for an estimate?",
+    answer:
+      "In-person estimates for installations and larger repairs are free. Emergency diagnostic visits carry a standard service-call fee, which is applied toward the repair cost if you choose to proceed.",
+  },
+  {
+    question: "Which NYC boroughs and areas do you actually service?",
+    answer:
+      "We cover all five boroughs plus Long Island and Westchester County. Response times vary by area — see our locations page for typical response windows in your neighborhood.",
+  },
+  {
+    question: "Can you coordinate directly with my building super or management company?",
+    answer:
+      "Yes — for co-ops, condos and rental buildings, we regularly handle scheduling, certificate-of-insurance requests and access coordination directly with building management on your behalf.",
+  },
+];
+
 export default function ContactPage() {
   return (
     <>
@@ -20,6 +43,7 @@ export default function ContactPage() {
           { name: "Contact", href: "/contact" },
         ]}
       />
+      <FaqJsonLd faqs={contactFaqs} />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -155,6 +179,27 @@ export default function ContactPage() {
                 contact method (email service, CRM, etc.).
               </p>
             </form>
+          </div>
+        </div>
+
+        <div className="mt-16 border-t border-slate-200 pt-10">
+          <h2 className="text-2xl font-bold text-slate-900">
+            Common Questions Before You Call
+          </h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {contactFaqs.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl border border-slate-200 bg-white p-5"
+              >
+                <h3 className="font-semibold text-slate-900">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
