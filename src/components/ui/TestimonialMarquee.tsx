@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Testimonial } from "@/lib/data/testimonials";
 import {
   formatTestimonialHandle,
@@ -54,22 +54,24 @@ function MiniCard({ t }: { t: Testimonial }) {
 }
 
 export function TestimonialMarquee({ testimonials }: TestimonialMarqueeProps) {
-  const [offset, setOffset] = useState(0);
   const doubled = [...testimonials, ...testimonials];
   const cardWidth = 376;
+  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let animationId: number;
     let lastTime = 0;
+    let offset = 0;
     const speed = 0.045;
+    const maxScroll = testimonials.length * cardWidth;
 
     const animate = (time: number) => {
       if (lastTime !== 0) {
-        setOffset((prev) => {
-          const next = prev + speed * (time - lastTime);
-          const maxScroll = testimonials.length * cardWidth;
-          return next >= maxScroll ? 0 : next;
-        });
+        offset += speed * (time - lastTime);
+        if (offset >= maxScroll) offset = 0;
+        if (trackRef.current) {
+          trackRef.current.style.transform = `translateX(-${offset}px)`;
+        }
       }
       lastTime = time;
       animationId = requestAnimationFrame(animate);
@@ -83,10 +85,7 @@ export function TestimonialMarquee({ testimonials }: TestimonialMarqueeProps) {
     <div className="relative overflow-hidden py-2">
       <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-slate-50 to-transparent sm:w-28" />
       <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-slate-50 to-transparent sm:w-28" />
-      <div
-        className="flex will-change-transform"
-        style={{ transform: `translateX(-${offset}px)` }}
-      >
+      <div ref={trackRef} className="flex will-change-transform">
         {doubled.map((t, i) => (
           <MiniCard key={`${t.id}-${i}`} t={t} />
         ))}
